@@ -16,5 +16,18 @@ It allows system administrators to monitor resources such as CPU load, memory us
 - Custom plugins support.
 
 
+---
+
+## 🔗 References
+- [Nagios Support Knowledge Base](https://support.nagios.com/kb/category.php?id=12)  
+- [Nagios Official Documentation](https://www.nagios.org/documentation/)  
+- [NRPE Plugin](https://www.nagios.org/projects/nrpe/)
+
+---
+
+## 📜 License
+This project is open-source and available under the MIT License.
+
+
 
 <img width="1910" height="1029" alt="nagios" src="https://github.com/user-attachments/assets/9dcea924-efb6-4fe7-b533-52e8efc75a73" />
