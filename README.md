@@ -1,33 +1,49 @@
-# Infra Monitoring with Nagios and NRPE
+# Infrastructure Monitoring with Nagios Core and NRPE
 
-## 📌 Project Description
-This project sets up an **infrastructure monitoring solution** using **Nagios Core** as the monitoring master and **NRPE (Nagios Remote Plugin Executor)** as the agent installed on client machines.  
-It allows system administrators to monitor resources such as CPU load, memory usage, disk utilization, and running services across multiple servers in real-time.
+[![ShellCheck](https://github.com/AbdullahDawii/infra-monitoring-nagios/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/AbdullahDawii/infra-monitoring-nagios/actions/workflows/shellcheck.yml)
 
-## 🏗️ Architecture
-- **Nagios Master Server**: Centralized monitoring server responsible for collecting and visualizing data.
-- **NRPE Agents**: Installed on remote Linux hosts to execute local checks and send results back to Nagios.
-- **Nagios Plugins**: Provide pre-built scripts to monitor various services and system resources.
+A 6-VM lab (Vagrant + VirtualBox) where a **Nagios Core** server monitors a multi-tier web stack.
+Every VM is provisioned by a shell script, so the whole lab comes up with one command.
 
-## ⚙️ Features
-- Monitor CPU, Memory, Disk, and Network usage.
-- Service monitoring (HTTP, SSH, MySQL, etc.).
-- Alerts and notifications when thresholds are exceeded.
-- Custom plugins support.
+<img width="1910" height="1029" alt="Nagios dashboard" src="https://github.com/user-attachments/assets/9dcea924-efb6-4fe7-b533-52e8efc75a73" />
 
+## Lab layout
 
----
+| VM | IP | OS | Role | Provision script |
+|---|---|---|---|---|
+| nagios | 192.168.56.10 | CentOS Stream 9 | Nagios Core + NRPE + httpd | `nagios.sh` |
+| web01 | 192.168.56.11 | Ubuntu 22.04 | Nginx reverse proxy | `nginx.sh` |
+| app01 | 192.168.56.12 | CentOS Stream 9 | Tomcat | `tomcat.sh` |
+| rmq01 | 192.168.56.13 | CentOS Stream 9 | RabbitMQ | `rabbitmq.sh` |
+| mc01 | 192.168.56.14 | CentOS Stream 9 | Memcached | `memcached.sh` |
+| db01 | 192.168.56.15 | CentOS Stream 9 | MariaDB | `mariadb.sh` |
 
-## 🔗 References
-- [Nagios Support Knowledge Base](https://support.nagios.com/kb/category.php?id=12)  
-- [Nagios Official Documentation](https://www.nagios.org/documentation/)  
-- [NRPE Plugin](https://www.nagios.org/projects/nrpe/)
+## Run it
 
----
+```bash
+vagrant plugin install vagrant-hostmanager
+vagrant up
+# Nagios UI: http://192.168.56.10/nagios
+```
 
-## 📜 License
-This project is open-source and available under the MIT License.
+Stop and clean up:
 
+```bash
+vagrant destroy -f
+```
 
+## What is monitored today
 
-<img width="1910" height="1029" alt="nagios" src="https://github.com/user-attachments/assets/9dcea924-efb6-4fe7-b533-52e8efc75a73" />
+- Host availability (`check_ping`) for all 5 application VMs, every 5 minutes, 24x7.
+- NRPE is installed and ready for remote checks.
+
+## Next steps
+
+- [ ] NRPE checks for CPU load, memory and disk on every VM
+- [ ] Service checks: HTTP on web01, Tomcat on app01, MariaDB on db01, RabbitMQ on rmq01
+- [ ] Email or Telegram notifications
+
+## References
+
+- [Nagios Core documentation](https://www.nagios.org/documentation/)
+- [NRPE](https://www.nagios.org/projects/nrpe/)

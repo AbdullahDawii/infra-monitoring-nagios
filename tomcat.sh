@@ -9,7 +9,7 @@ dnf -y install java-11-openjdk java-11-openjdk-devel git maven wget
 
 # Change to /tmp directory
 echo "Changing directory to /tmp..."
-cd /tmp/
+cd /tmp/ || exit 1
 
 # Download and extract Tomcat package
 echo "Downloading and extracting Tomcat package..."
@@ -23,7 +23,7 @@ useradd --home-dir /usr/local/tomcat --shell /sbin/nologin tomcat
 # Copy data to tomcat home directory
 echo "Copying data to Tomcat home directory..."
 mkdir -p /usr/local/tomcat
-cp -r /tmp/apache-tomcat-9.0.75/* /usr/local/tomcat/
+cp -R /tmp/apache-tomcat-9.0.75/* /usr/local/tomcat/
 
 # Make tomcat user owner of tomcat home directory
 echo "Making tomcat user owner of Tomcat home directory..."
@@ -73,12 +73,12 @@ firewall-cmd --reload
 # Code build & deploy
 # Download source code
 echo "Downloading source code..."
-cd /home/vagrant
+cd /home/vagrant || exit 1
 git clone -b main https://github.com/hkhcoder/vprofile-project.git
 
 # Update configuration
 echo "Updating configuration..."
-cd vprofile-project
+cd vprofile-project || exit 1
 sed -i 's|backend.server.url=.*|backend.server.url=http://db01:3306|' src/main/resources/application.properties
 
 # Build code

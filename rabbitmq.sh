@@ -4,7 +4,7 @@ sudo -i
 # Install wget and RabbitMQ
 echo "Installing wget and RabbitMQ..."
 yum install wget -y
-cd /tmp/
+cd /tmp/ || exit 1
 dnf -y install centos-release-rabbitmq-38
 dnf --enablerepo=centos-rabbitmq-38 -y install rabbitmq-server
 
